@@ -1,0 +1,80 @@
+{
+  "scenarios": {
+    "s01_user_overflow": {
+      "valgrind_errors": 0,
+      "valgrind_definitely_lost": "0",
+      "valgrind_kinds": [],
+      "asan_count": 0,
+      "asan_kinds": [],
+      "asan": "—"
+    },
+    "s02_echo_format": {
+      "valgrind_errors": 0,
+      "valgrind_definitely_lost": "0",
+      "valgrind_kinds": [],
+      "asan_count": 0,
+      "asan_kinds": [],
+      "asan": "—"
+    },
+    "s03_notes_uaf": {
+      "valgrind_errors": 0,
+      "valgrind_definitely_lost": "0",
+      "valgrind_kinds": [],
+      "asan_count": 0,
+      "asan_kinds": [],
+      "asan": "—"
+    },
+    "s04_load_offbyone": {
+      "valgrind_errors": 0,
+      "valgrind_definitely_lost": "0",
+      "valgrind_kinds": [],
+      "asan_count": 0,
+      "asan_kinds": [],
+      "asan": "—"
+    },
+    "s05_load_intoverflow": {
+      "valgrind_errors": 0,
+      "valgrind_definitely_lost": "0",
+      "valgrind_kinds": [],
+      "asan_count": 0,
+      "asan_kinds": [],
+      "asan": "—"
+    },
+    "s06_ping_injection": {
+      "valgrind_errors": 0,
+      "valgrind_definitely_lost": "0",
+      "valgrind_kinds": [],
+      "asan_count": 0,
+      "asan_kinds": [],
+      "asan": "—"
+    },
+    "s07_login_uninit": {
+      "valgrind_errors": 0,
+      "valgrind_definitely_lost": "0",
+      "valgrind_kinds": [],
+      "asan_count": 0,
+      "asan_kinds": [],
+      "asan": "—"
+    },
+    "s08_token": {
+      "valgrind_errors": 0,
+      "valgrind_definitely_lost": "0",
+      "valgrind_kinds": [],
+      "asan_count": 0,
+      "asan_kinds": [],
+      "asan": "—"
+    },
+    "s09_normal": {
+      "valgrind_errors": 0,
+      "valgrind_definitely_lost": "0",
+      "valgrind_kinds": [],
+      "asan_count": 0,
+      "asan_kinds": [],
+      "asan": "—"
+    }
+  },
+  "totals": {
+    "valgrind_errors": 0,
+    "asan_reports": 0
+  }
+}

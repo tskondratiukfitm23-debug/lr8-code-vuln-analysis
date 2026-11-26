@@ -1,0 +1,24 @@
+name: code-analysis
+on: [push, pull_request]
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Встановлення інструментів аналізу
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq cppcheck valgrind flawfinder clang clang-tools
+      - name: Налаштування ASLR для санітайзерів
+        run: sudo sysctl -w vm.mmap_rnd_bits=28
+      - name: Збірка та регресійні тести
+        run: make test
+      - name: Статичний і динамічний аналіз (fixed)
+        run: |
+          bash scripts/run_static.sh fixed ci-out
+          DETECT_LEAKS=1 bash scripts/run_dynamic.sh fixed ci-out
+      - name: Quality gate
+        run: python3 scripts/check_fixed.py ci-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: analysis-logs
+          path: ci-out/

@@ -1,0 +1,5 @@
+user set: alice
+secret: access denied
+user: name too long (max 15)
+secret: access denied
+[exit code: 0]

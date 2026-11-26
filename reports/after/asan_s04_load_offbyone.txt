@@ -1,0 +1,3 @@
+loaded 3 of 3 records, total score=60
+last record: id=3 tag=tag
+[exit code: 0]

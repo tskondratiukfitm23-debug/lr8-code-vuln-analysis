@@ -1,0 +1,11 @@
+user set: bob
+note #0 saved
+note #1 saved
+[0] first note
+[1] second
+note #1 deleted
+[0] first note
+loaded 3 of 3 records, total score=60
+last record: id=3 tag=tag
+load: No such file or directory
+[exit code: 0]

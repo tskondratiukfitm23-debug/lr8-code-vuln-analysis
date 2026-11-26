@@ -1,0 +1,18 @@
+{
+  "totals": {
+    "gcc -Wall -Wextra -Wformat=2": 0,
+    "gcc -fanalyzer": 0,
+    "cppcheck": 0,
+    "clang scan-build": 2,
+    "flawfinder": 11
+  },
+  "detail": {
+    "flawfinder_levels": {
+      "1": 2,
+      "2": 7,
+      "3": 1,
+      "4": 1
+    },
+    "cppcheck_ids": []
+  }
+}

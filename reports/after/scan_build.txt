@@ -1,0 +1,11 @@
+scan-build: Using '/usr/lib/llvm-14/bin/clang' for static analysis
+fixed/vault.c:43:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+    memcpy(s->name, arg, len);
+    ^~~~~~
+fixed/vault.c:44:18: warning: Potential memory leak [unix.Malloc]
+    s->name[len] = '\0';
+    ~~~~~~~~~~~~~^~~~~~
+2 warnings generated.
+scan-build: Analysis run complete.
+scan-build: 2 bugs found.
+scan-build: Run 'scan-view /tmp/tmp.lIDPcRBrKC/sb/2026-11-26-104348-2776-1' to examine bug reports.
