@@ -1,0 +1,4 @@
+::1             localhost ip6-localhost ip6-loopback
+::1             localhost ip6-localhost ip6-loopback
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu)
+[exit code: 0]

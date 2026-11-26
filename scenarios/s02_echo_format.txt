@@ -1,0 +1,4 @@
+echo hello
+echo %08x.%08x.%08x.%08x.%p.%p
+echo AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+quit

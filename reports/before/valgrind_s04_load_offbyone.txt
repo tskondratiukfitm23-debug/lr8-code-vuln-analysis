@@ -1,0 +1,83 @@
+==2841== Memcheck, a memory error detector
+==2841== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==2841== Using Valgrind-3.19.0 and LibVEX; rerun with -h for copyright info
+==2841== Command: build/vault_vulnerable.dbg
+==2841== 
+==2841== Invalid write of size 2
+==2841==    at 0x484B403: memmove (vg_replace_strmem.c:1382)
+==2841==    by 0x48E22BA: _IO_file_xsgetn (fileops.c:1295)
+==2841==    by 0x48D7714: fread (iofread.c:38)
+==2841==    by 0x109527: cmd_load (vault.c:94)
+==2841==    by 0x1098A2: main (vault.c:159)
+==2841==  Address 0x4a48304 is 0 bytes after a block of size 36 alloc'd
+==2841==    at 0x48417B4: malloc (vg_replace_malloc.c:381)
+==2841==    by 0x1094E2: cmd_load (vault.c:91)
+==2841==    by 0x1098A2: main (vault.c:159)
+==2841== 
+==2841== Invalid read of size 4
+==2841==    at 0x109564: cmd_load (vault.c:100)
+==2841==    by 0x1098A2: main (vault.c:159)
+==2841==  Address 0x4a48308 is 4 bytes after a block of size 36 alloc'd
+==2841==    at 0x48417B4: malloc (vg_replace_malloc.c:381)
+==2841==    by 0x1094E2: cmd_load (vault.c:91)
+==2841==    by 0x1098A2: main (vault.c:159)
+==2841== 
+==2841== Conditional jump or move depends on uninitialised value(s)
+==2841==    at 0x48BE027: __vfprintf_internal (vfprintf-process-arg.c:58)
+==2841==    by 0x48BF8EC: buffered_vfprintf (vfprintf-internal.c:1748)
+==2841==    by 0x48B365A: printf (printf.c:33)
+==2841==    by 0x109598: cmd_load (vault.c:101)
+==2841==    by 0x1098A2: main (vault.c:159)
+==2841==  Uninitialised value was created by a stack allocation
+==2841==    at 0x109456: cmd_load (vault.c:80)
+==2841== 
+==2841== Use of uninitialised value of size 8
+==2841==    at 0x48B2AAB: _itoa_word (_itoa.c:177)
+==2841==    by 0x48BDE58: __vfprintf_internal (vfprintf-process-arg.c:164)
+==2841==    by 0x48BF8EC: buffered_vfprintf (vfprintf-internal.c:1748)
+==2841==    by 0x48B365A: printf (printf.c:33)
+==2841==    by 0x109598: cmd_load (vault.c:101)
+==2841==    by 0x1098A2: main (vault.c:159)
+==2841==  Uninitialised value was created by a stack allocation
+==2841==    at 0x109456: cmd_load (vault.c:80)
+==2841== 
+==2841== Conditional jump or move depends on uninitialised value(s)
+==2841==    at 0x48B2ABC: _itoa_word (_itoa.c:177)
+==2841==    by 0x48BDE58: __vfprintf_internal (vfprintf-process-arg.c:164)
+==2841==    by 0x48BF8EC: buffered_vfprintf (vfprintf-internal.c:1748)
+==2841==    by 0x48B365A: printf (printf.c:33)
+==2841==    by 0x109598: cmd_load (vault.c:101)
+==2841==    by 0x1098A2: main (vault.c:159)
+==2841==  Uninitialised value was created by a stack allocation
+==2841==    at 0x109456: cmd_load (vault.c:80)
+==2841== 
+==2841== Conditional jump or move depends on uninitialised value(s)
+==2841==    at 0x48BE6F6: __vfprintf_internal (vfprintf-process-arg.c:174)
+==2841==    by 0x48BF8EC: buffered_vfprintf (vfprintf-internal.c:1748)
+==2841==    by 0x48B365A: printf (printf.c:33)
+==2841==    by 0x109598: cmd_load (vault.c:101)
+==2841==    by 0x1098A2: main (vault.c:159)
+==2841==  Uninitialised value was created by a stack allocation
+==2841==    at 0x109456: cmd_load (vault.c:80)
+==2841== 
+loaded 4 of 3 records, total score=137422174348
+==2841== 
+==2841== HEAP SUMMARY:
+==2841==     in use at exit: 36 bytes in 1 blocks
+==2841==   total heap usage: 4 allocs, 3 frees, 8,700 bytes allocated
+==2841== 
+==2841== 36 bytes in 1 blocks are definitely lost in loss record 1 of 1
+==2841==    at 0x48417B4: malloc (vg_replace_malloc.c:381)
+==2841==    by 0x1094E2: cmd_load (vault.c:91)
+==2841==    by 0x1098A2: main (vault.c:159)
+==2841== 
+==2841== LEAK SUMMARY:
+==2841==    definitely lost: 36 bytes in 1 blocks
+==2841==    indirectly lost: 0 bytes in 0 blocks
+==2841==      possibly lost: 0 bytes in 0 blocks
+==2841==    still reachable: 0 bytes in 0 blocks
+==2841==         suppressed: 0 bytes in 0 blocks
+==2841== 
+==2841== For lists of detected and suppressed errors, rerun with: -s
+==2841== ERROR SUMMARY: 40 errors from 7 contexts (suppressed: 0 from 0)
+[exit code: 99]

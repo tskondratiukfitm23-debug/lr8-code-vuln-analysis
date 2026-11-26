@@ -1,0 +1,40 @@
+scan-build: Using '/usr/lib/llvm-14/bin/clang' for static analysis
+vulnerable/vault.c:50:12: warning: format string is not a string literal (potentially insecure) [-Wformat-security]
+    printf(buf);                             /* V3: CWE-134 неконтрольований форматний рядок */
+           ^~~
+vulnerable/vault.c:50:12: note: treat the string as an argument to avoid this
+    printf(buf);                             /* V3: CWE-134 неконтрольований форматний рядок */
+           ^
+           "%s", 
+1 warning generated.
+vulnerable/vault.c:42:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+    strcpy(s->name, arg);                    /* V1: CWE-120 переповнення name -> is_admin */
+    ^~~~~~
+vulnerable/vault.c:43:5: warning: Potential memory leak [unix.Malloc]
+    printf("user set: %s\n", s->name);
+    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+vulnerable/vault.c:49:5: warning: Call to function 'sprintf' is insecure as it does not provide bounding of the memory buffer or security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'sprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+    sprintf(buf, "echo: %s\n", msg);         /* V2: CWE-121 переповнення стекового буфера */
+    ^~~~~~~
+vulnerable/vault.c:60:5: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [security.insecureAPI.strcpy]
+    strcpy(p, text);                         /*     -> CWE-122 переповнення купи   */
+    ^~~~~~
+vulnerable/vault.c:75:5: warning: Attempt to free released memory [unix.Malloc]
+    free(s->notes[idx]);                     /* V5/V6: висячий вказівник, CWE-415 double free */
+    ^~~~~~~~~~~~~~~~~~~
+vulnerable/vault.c:100:15: warning: The left expression of the compound assignment is an uninitialized value. The computed value will also be garbage [core.uninitialized.Assign]
+        total += r[i].score;
+        ~~~~~ ^
+vulnerable/vault.c:101:5: warning: 4th function call argument is an uninitialized value [core.CallAndMessage]
+    printf("loaded %u of %u records, total score=%ld\n", loaded, n, total);
+    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+vulnerable/vault.c:109:5: warning: Call to function 'snprintf' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'snprintf_s' in case of C11 [security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+    snprintf(cmd, sizeof cmd, "getent hosts %s", host);
+    ^~~~~~~~
+vulnerable/vault.c:124:9: warning: Branch condition evaluates to a garbage value [core.uninitialized.Branch]
+    if (ok) {
+        ^~
+9 warnings generated.
+scan-build: Analysis run complete.
+scan-build: 9 bugs found.
+scan-build: Run 'scan-view /tmp/tmp.ePeqfVjHAW/sb/2026-11-26-104347-2739-1' to examine bug reports.

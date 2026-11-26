@@ -1,0 +1,22 @@
+{
+  "totals": {
+    "gcc -Wall -Wextra -Wformat=2": 4,
+    "gcc -fanalyzer": 12,
+    "cppcheck": 4,
+    "clang scan-build": 10,
+    "flawfinder": 15
+  },
+  "detail": {
+    "flawfinder_levels": {
+      "1": 1,
+      "2": 8,
+      "3": 1,
+      "4": 5
+    },
+    "cppcheck_ids": [
+      "legacyUninitvar",
+      "resourceLeak",
+      "uninitvar"
+    ]
+  }
+}

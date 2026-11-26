@@ -1,0 +1,110 @@
+user set: bob
+=================================================================
+==2896==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x60200000001a at pc 0x57ccdf197927 bp 0x7ffd4115da10 sp 0x7ffd4115d1d8
+WRITE of size 11 at 0x60200000001a thread T0
+    #0 0x57ccdf197926 in strcpy (/home/ubuntu/lr8/build/vault_vulnerable.asan+0x8f926) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
+    #1 0x57ccdf1e858f in cmd_note /home/ubuntu/lr8/vulnerable/vault.c:60:5
+    #2 0x57ccdf1e858f in main /home/ubuntu/lr8/vulnerable/vault.c:156:43
+    #3 0x7eeeb6606249 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #4 0x7eeeb6606304 in __libc_start_main csu/../csu/libc-start.c:360:3
+    #5 0x57ccdf12a340 in _start (/home/ubuntu/lr8/build/vault_vulnerable.asan+0x22340) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
+
+0x60200000001a is located 0 bytes to the right of 10-byte region [0x602000000010,0x60200000001a)
+allocated by thread T0 here:
+    #0 0x57ccdf1ad18e in __interceptor_malloc (/home/ubuntu/lr8/build/vault_vulnerable.asan+0xa518e) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
+    #1 0x57ccdf1e8578 in cmd_note /home/ubuntu/lr8/vulnerable/vault.c:59:15
+    #2 0x57ccdf1e8578 in main /home/ubuntu/lr8/vulnerable/vault.c:156:43
+    #3 0x7eeeb6606249 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow (/home/ubuntu/lr8/build/vault_vulnerable.asan+0x8f926) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0) in strcpy
+Shadow bytes around the buggy address:
+  0x0c047fff7fb0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c047fff7fc0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c047fff7fd0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c047fff7fe0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c047fff7ff0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x0c047fff8000: fa fa 00[02]fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fff8010: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fff8020: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fff8030: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fff8040: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fff8050: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+note #0 saved
+note #1 saved
+=================================================================
+==2896==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x60200000001a at pc 0x57ccdf14bf9d bp 0x7ffd4115d8f0 sp 0x7ffd4115d078
+READ of size 11 at 0x60200000001a thread T0
+    #0 0x57ccdf14bf9c in printf_common(void*, char const*, __va_list_tag*) asan_interceptors.cpp.o
+    #1 0x57ccdf14d3a9 in printf (/home/ubuntu/lr8/build/vault_vulnerable.asan+0x453a9) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
+    #2 0x57ccdf1e8405 in cmd_list /home/ubuntu/lr8/vulnerable/vault.c:68:9
+    #3 0x57ccdf1e8405 in main /home/ubuntu/lr8/vulnerable/vault.c:157:43
+    #4 0x7eeeb6606249 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x7eeeb6606304 in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x57ccdf12a340 in _start (/home/ubuntu/lr8/build/vault_vulnerable.asan+0x22340) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
+
+0x60200000001a is located 0 bytes to the right of 10-byte region [0x602000000010,0x60200000001a)
+allocated by thread T0 here:
+    #0 0x57ccdf1ad18e in __interceptor_malloc (/home/ubuntu/lr8/build/vault_vulnerable.asan+0xa518e) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
+    #1 0x57ccdf1e8578 in cmd_note /home/ubuntu/lr8/vulnerable/vault.c:59:15
+    #2 0x57ccdf1e8578 in main /home/ubuntu/lr8/vulnerable/vault.c:156:43
+    #3 0x7eeeb6606249 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow asan_interceptors.cpp.o in printf_common(void*, char const*, __va_list_tag*)
+Shadow bytes around the buggy address:
+  0x0c047fff7fb0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c047fff7fc0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c047fff7fd0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c047fff7fe0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0c047fff7ff0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x0c047fff8000: fa fa 00[02]fa fa 06 fa fa fa fa fa fa fa fa fa
+  0x0c047fff8010: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fff8020: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fff8030: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fff8040: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fff8050: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+[0] first note
+[1] second
+note #1 deleted
+[0] first note
+[1] 	
+loaded 3 of 3 records, total score=105827994173552
+load: No such file or directory
+[exit code: 0]

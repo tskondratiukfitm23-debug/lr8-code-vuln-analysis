@@ -1,0 +1,3 @@
+login: admin mode
+secret: FLAG{lr8-demo-secret}
+[exit code: 0]

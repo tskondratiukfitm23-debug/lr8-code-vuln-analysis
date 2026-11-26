@@ -1,0 +1,9 @@
+user bob
+note first note
+note second
+list
+del 1
+list
+load scenarios/records_ok.bin
+load scenarios/missing.bin
+quit

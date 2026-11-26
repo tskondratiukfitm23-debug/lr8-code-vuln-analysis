@@ -1,0 +1,5 @@
+user set: alice
+secret: access denied
+user set: AAAAAAAAAAAAAAAAB
+secret: FLAG{lr8-demo-secret}
+[exit code: 0]

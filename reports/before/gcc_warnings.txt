@@ -1,0 +1,29 @@
+vulnerable/vault.c: In function ‘cmd_echo’:
+vulnerable/vault.c:50:12: warning: format not a string literal and no format arguments [-Wformat-security]
+   50 |     printf(buf);                             /* V3: CWE-134 неконтрольований форматний рядок */
+      |            ^~~
+vulnerable/vault.c: In function ‘cmd_ping’:
+vulnerable/vault.c:110:5: warning: ignoring return value of ‘system’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  110 |     system(cmd);                             /* V13: CWE-78 ін'єкція команд ОС */
+      |     ^~~~~~~~~~~
+vulnerable/vault.c: In function ‘main’:
+vulnerable/vault.c:60:5: warning: ‘__builtin_strcpy’ writing one too many bytes into a region of a size that depends on ‘strlen’ [-Wstringop-overflow=]
+   60 |     strcpy(p, text);                         /*     -> CWE-122 переповнення купи   */
+      |     ^
+In function ‘cmd_note’,
+    inlined from ‘main’ at vulnerable/vault.c:156:43:
+vulnerable/vault.c:59:15: note: destination object of size [0, 9223372036854775805] allocated by ‘malloc’
+   59 |     char *p = malloc(strlen(text));          /* V4: CWE-131 немає місця для '\0' */
+      |               ^~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/stdio.h:906,
+                 from vulnerable/vault.c:19:
+In function ‘printf’,
+    inlined from ‘cmd_load’ at vulnerable/vault.c:101:5,
+    inlined from ‘main’ at vulnerable/vault.c:159:43:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:86:10: warning: ‘total’ may be used uninitialized [-Wmaybe-uninitialized]
+   86 |   return __printf_chk (__USE_FORTIFY_LEVEL - 1, __fmt, __va_arg_pack ());
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+vulnerable/vault.c: In function ‘main’:
+vulnerable/vault.c:98:10: note: ‘total’ was declared here
+   98 |     long total;                              /* V11: CWE-457 неініціалізована змінна */
+      |          ^~~~~

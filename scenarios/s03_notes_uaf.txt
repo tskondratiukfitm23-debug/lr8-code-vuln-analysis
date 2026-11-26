@@ -1,0 +1,7 @@
+note hello
+note world
+list
+del 0
+list
+del 0
+quit

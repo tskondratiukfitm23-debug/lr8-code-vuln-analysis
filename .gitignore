@@ -1,0 +1,7 @@
+build/
+ci-out/
+__pycache__/
+*.o
+vgcore.*
+core*
+!scripts/count.py

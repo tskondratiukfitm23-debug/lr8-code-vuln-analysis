@@ -1,0 +1,112 @@
+echo: hello
+=================================================================
+==2831==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe7f6e0db0 at pc 0x592f4e89d730 bp 0x7ffe7f6e0bc0 sp 0x7ffe7f6e0360
+WRITE of size 33 at 0x7ffe7f6e0db0 thread T0
+    #0 0x592f4e89d72f in __interceptor_vsprintf (/home/ubuntu/lr8/build/vault_vulnerable.asan+0x4472f) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
+    #1 0x592f4e89e713 in sprintf (/home/ubuntu/lr8/build/vault_vulnerable.asan+0x45713) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
+    #2 0x592f4e939342 in cmd_echo /home/ubuntu/lr8/vulnerable/vault.c:49:5
+    #3 0x592f4e939342 in main /home/ubuntu/lr8/vulnerable/vault.c:155:43
+    #4 0x7cce0bcde249 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x7cce0bcde304 in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x592f4e87b340 in _start (/home/ubuntu/lr8/build/vault_vulnerable.asan+0x22340) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
+
+Address 0x7ffe7f6e0db0 is located in stack of thread T0 at offset 240 in frame
+    #0 0x592f4e938eef in main /home/ubuntu/lr8/vulnerable/vault.c:141
+
+  This frame has 5 object(s):
+    [32, 160) 'cmd.i' (line 108)
+    [192, 196) 'n.i' (line 86)
+    [208, 240) 'buf.i' (line 48)
+    [272, 368) 's' (line 142) <== Memory access at offset 240 partially underflows this variable
+    [400, 656) 'line' (line 143)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow (/home/ubuntu/lr8/build/vault_vulnerable.asan+0x4472f) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0) in __interceptor_vsprintf
+Shadow bytes around the buggy address:
+  0x10004fed4160: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x10004fed4170: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x10004fed4180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x10004fed4190: 00 00 00 00 00 00 00 00 f1 f1 f1 f1 f8 f8 f8 f8
+  0x10004fed41a0: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f2 f2 f2 f2
+=>0x10004fed41b0: f8 f2 00 00 00 00[f2]f2 f2 f2 00 00 00 00 00 00
+  0x10004fed41c0: 00 00 00 00 00 00 f2 f2 f2 f2 00 00 00 00 00 00
+  0x10004fed41d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x10004fed41e0: 00 00 00 00 00 00 00 00 00 00 f3 f3 f3 f3 f3 f3
+  0x10004fed41f0: f3 f3 f3 f3 00 00 00 00 00 00 00 00 00 00 00 00
+  0x10004fed4200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+=================================================================
+==2831==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffe7f6e0db0 at pc 0x592f4e89c7f8 bp 0x7ffe7f6e0b90 sp 0x7ffe7f6e0318
+READ of size 33 at 0x7ffe7f6e0db0 thread T0
+    #0 0x592f4e89c7f7 in printf_common(void*, char const*, __va_list_tag*) asan_interceptors.cpp.o
+    #1 0x592f4e89e3a9 in printf (/home/ubuntu/lr8/build/vault_vulnerable.asan+0x453a9) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
+    #2 0x592f4e93934c in cmd_echo /home/ubuntu/lr8/vulnerable/vault.c:50:5
+    #3 0x592f4e93934c in main /home/ubuntu/lr8/vulnerable/vault.c:155:43
+    #4 0x7cce0bcde249 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x7cce0bcde304 in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x592f4e87b340 in _start (/home/ubuntu/lr8/build/vault_vulnerable.asan+0x22340) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
+
+Address 0x7ffe7f6e0db0 is located in stack of thread T0 at offset 240 in frame
+    #0 0x592f4e938eef in main /home/ubuntu/lr8/vulnerable/vault.c:141
+
+  This frame has 5 object(s):
+    [32, 160) 'cmd.i' (line 108)
+    [192, 196) 'n.i' (line 86)
+    [208, 240) 'buf.i' (line 48)
+    [272, 368) 's' (line 142) <== Memory access at offset 240 partially underflows this variable
+    [400, 656) 'line' (line 143)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow asan_interceptors.cpp.o in printf_common(void*, char const*, __va_list_tag*)
+Shadow bytes around the buggy address:
+  0x10004fed4160: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x10004fed4170: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x10004fed4180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x10004fed4190: 00 00 00 00 00 00 00 00 f1 f1 f1 f1 f8 f8 f8 f8
+  0x10004fed41a0: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f2 f2 f2 f2
+=>0x10004fed41b0: f8 f2 00 00 00 00[f2]f2 f2 f2 00 00 00 00 00 00
+  0x10004fed41c0: 00 00 00 00 00 00 f2 f2 f2 f2 00 00 00 00 00 00
+  0x10004fed41d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x10004fed41e0: 00 00 00 00 00 00 00 00 00 00 f3 f3 f3 f3 f3 f3
+  0x10004fed41f0: f3 f3 f3 f3 00 00 00 00 00 00 00 00 00 00 00 00
+  0x10004fed4200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+echo: 00000000.4e981a00.4e917377.00000000.0xbfffff00000fffff.0x41b58ab3
+echo: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+[exit code: 0]

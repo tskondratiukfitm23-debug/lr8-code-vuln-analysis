@@ -1,0 +1,116 @@
+{
+  "scenarios": {
+    "s01_user_overflow": {
+      "valgrind_errors": 0,
+      "valgrind_definitely_lost": "0",
+      "valgrind_kinds": [],
+      "asan_count": 0,
+      "asan_kinds": [],
+      "asan": "—"
+    },
+    "s02_echo_format": {
+      "valgrind_errors": 19,
+      "valgrind_definitely_lost": "0",
+      "valgrind_kinds": [
+        "Conditional jump or move depends on uninitialised",
+        "Process terminating",
+        "Use of uninitialised"
+      ],
+      "asan_count": 2,
+      "asan_kinds": [
+        "stack-buffer-overflow"
+      ],
+      "asan": "stack-buffer-overflow"
+    },
+    "s03_notes_uaf": {
+      "valgrind_errors": 18,
+      "valgrind_definitely_lost": "5",
+      "valgrind_kinds": [
+        "Invalid free()",
+        "Invalid read",
+        "Invalid write"
+      ],
+      "asan_count": 3,
+      "asan_kinds": [
+        "attempting double-free",
+        "heap-buffer-overflow"
+      ],
+      "asan": "attempting double-free, heap-buffer-overflow"
+    },
+    "s04_load_offbyone": {
+      "valgrind_errors": 40,
+      "valgrind_definitely_lost": "36",
+      "valgrind_kinds": [
+        "Conditional jump or move depends on uninitialised",
+        "Invalid read",
+        "Invalid write",
+        "Use of uninitialised"
+      ],
+      "asan_count": 2,
+      "asan_kinds": [
+        "heap-buffer-overflow"
+      ],
+      "asan": "heap-buffer-overflow"
+    },
+    "s05_load_intoverflow": {
+      "valgrind_errors": 57,
+      "valgrind_definitely_lost": "8",
+      "valgrind_kinds": [
+        "Conditional jump or move depends on uninitialised",
+        "Invalid read",
+        "Invalid write",
+        "Use of uninitialised"
+      ],
+      "asan_count": 2,
+      "asan_kinds": [
+        "heap-buffer-overflow"
+      ],
+      "asan": "heap-buffer-overflow"
+    },
+    "s06_ping_injection": {
+      "valgrind_errors": 0,
+      "valgrind_definitely_lost": "0",
+      "valgrind_kinds": [],
+      "asan_count": 0,
+      "asan_kinds": [],
+      "asan": "—"
+    },
+    "s07_login_uninit": {
+      "valgrind_errors": 1,
+      "valgrind_definitely_lost": "0",
+      "valgrind_kinds": [
+        "Conditional jump or move depends on uninitialised"
+      ],
+      "asan_count": 0,
+      "asan_kinds": [],
+      "asan": "—"
+    },
+    "s08_token": {
+      "valgrind_errors": 0,
+      "valgrind_definitely_lost": "0",
+      "valgrind_kinds": [],
+      "asan_count": 0,
+      "asan_kinds": [],
+      "asan": "—"
+    },
+    "s09_normal": {
+      "valgrind_errors": 46,
+      "valgrind_definitely_lost": "46",
+      "valgrind_kinds": [
+        "Conditional jump or move depends on uninitialised",
+        "Invalid read",
+        "Invalid write",
+        "Use of uninitialised"
+      ],
+      "asan_count": 2,
+      "asan_kinds": [
+        "heap-buffer-overflow"
+      ],
+      "asan": "heap-buffer-overflow"
+    }
+  },
+  "totals": {
+    "valgrind_errors": 181,
+    "asan_reports": 11
+  }
+}

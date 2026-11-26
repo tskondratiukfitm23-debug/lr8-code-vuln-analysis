@@ -1,0 +1,440 @@
+vulnerable/vault.c: In function ‘cmd_note’:
+vulnerable/vault.c:60:5: warning: use of possibly-NULL ‘p’ where non-null expected [CWE-690] [-Wanalyzer-possible-null-argument]
+   60 |     strcpy(p, text);                         /*     -> CWE-122 переповнення купи   */
+      |     ^~~~~~~~~~~~~~~
+  ‘cmd_note’: events 1-4
+    |
+    |   55 |     if (s->n_notes >= MAX_NOTES) {
+    |      |        ^
+    |      |        |
+    |      |        (1) following ‘false’ branch...
+    |......
+    |   59 |     char *p = malloc(strlen(text));          /* V4: CWE-131 немає місця для '\0' */
+    |      |               ~~~~~~~~~~~~~~~~~~~~
+    |      |               |
+    |      |               (2) ...to here
+    |      |               (3) this call could return NULL
+    |   60 |     strcpy(p, text);                         /*     -> CWE-122 переповнення купи   */
+    |      |     ~~~~~~~~~~~~~~~
+    |      |     |
+    |      |     (4) argument 1 (‘p’) from (3) could be NULL where non-null expected
+    |
+In file included from vulnerable/vault.c:21:
+/usr/include/string.h:141:14: note: argument 1 of ‘strcpy’ must be non-null
+  141 | extern char *strcpy (char *__restrict __dest, const char *__restrict __src)
+      |              ^~~~~~
+vulnerable/vault.c: In function ‘cmd_load’:
+vulnerable/vault.c:88:16: warning: leak of FILE ‘f’ [CWE-775] [-Wanalyzer-file-leak]
+   88 |         return -1;                           /* V7: CWE-775 витік дескриптора FILE */
+      |                ^
+  ‘cmd_load’: events 1-7
+    |
+    |   81 |     FILE *f = fopen(path, "rb");
+    |      |               ^~~~~~~~~~~~~~~~~
+    |      |               |
+    |      |               (1) opened here
+    |   82 |     if (!f) {
+    |      |        ~       
+    |      |        |
+    |      |        (2) assuming ‘f’ is non-NULL
+    |      |        (3) following ‘false’ branch (when ‘f’ is non-NULL)...
+    |......
+    |   87 |     if (fread(&n, sizeof n, 1, f) != 1)
+    |      |        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |        ||
+    |      |        |(4) ...to here
+    |      |        (5) following ‘true’ branch...
+    |   88 |         return -1;                           /* V7: CWE-775 витік дескриптора FILE */
+    |      |                ~
+    |      |                |
+    |      |                (6) ...to here
+    |      |                (7) ‘f’ leaks here; was opened at (1)
+    |
+vulnerable/vault.c:88:16: warning: leak of ‘f’ [CWE-401] [-Wanalyzer-malloc-leak]
+   88 |         return -1;                           /* V7: CWE-775 витік дескриптора FILE */
+      |                ^
+  ‘cmd_load’: events 1-7
+    |
+    |   81 |     FILE *f = fopen(path, "rb");
+    |      |               ^~~~~~~~~~~~~~~~~
+    |      |               |
+    |      |               (1) allocated here
+    |   82 |     if (!f) {
+    |      |        ~       
+    |      |        |
+    |      |        (2) assuming ‘f’ is non-NULL
+    |      |        (3) following ‘false’ branch (when ‘f’ is non-NULL)...
+    |......
+    |   87 |     if (fread(&n, sizeof n, 1, f) != 1)
+    |      |        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |        ||
+    |      |        |(4) ...to here
+    |      |        (5) following ‘true’ branch...
+    |   88 |         return -1;                           /* V7: CWE-775 витік дескриптора FILE */
+    |      |                ~
+    |      |                |
+    |      |                (6) ...to here
+    |      |                (7) ‘f’ leaks here; was allocated at (1)
+    |
+vulnerable/vault.c:100:15: warning: use of uninitialized value ‘total’ [CWE-457] [-Wanalyzer-use-of-uninitialized-value]
+  100 |         total += r[i].score;
+      |         ~~~~~~^~~~~~~~~~~~~
+  ‘cmd_load’: events 1-8
+    |
+    |   82 |     if (!f) {
+    |      |        ~  
+    |      |        |
+    |      |        (2) following ‘false’ branch (when ‘f’ is non-NULL)...
+    |......
+    |   87 |     if (fread(&n, sizeof n, 1, f) != 1)
+    |      |        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |        ||
+    |      |        |(3) ...to here
+    |      |        (4) following ‘false’ branch...
+    |......
+    |   90 |     unsigned int bytes = n * (unsigned int)sizeof(struct record);  /* V8: CWE-190 */
+    |      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                            |
+    |      |                            (5) ...to here
+    |......
+    |   98 |     long total;                              /* V11: CWE-457 неініціалізована змінна */
+    |      |          ^~~~~
+    |      |          |
+    |      |          (1) region created on stack here
+    |   99 |     for (unsigned int i = 0; i < loaded; i++)
+    |      |                              ~~~~~~~~~~
+    |      |                                |
+    |      |                                (6) following ‘true’ branch (when ‘i < loaded’)...
+    |  100 |         total += r[i].score;
+    |      |         ~~~~~~~~~~~~~~~~~~~
+    |      |               |   |
+    |      |               |   (7) ...to here
+    |      |               (8) use of uninitialized value ‘total’ here
+    |
+vulnerable/vault.c:100:15: warning: use of uninitialized value ‘total’ [CWE-457] [-Wanalyzer-use-of-uninitialized-value]
+  100 |         total += r[i].score;
+      |         ~~~~~~^~~~~~~~~~~~~
+  ‘main’: events 1-6
+    |
+    |  140 | int main(void)
+    |      |     ^~~~
+    |      |     |
+    |      |     (1) entry to ‘main’
+    |......
+    |  146 |     while (fgets(line, sizeof line, stdin)) {
+    |      |            ~~~~~
+    |      |            |
+    |      |            (2) following ‘true’ branch...
+    |  147 |         line[strcspn(line, "\n")] = '\0';
+    |      |              ~~~~~~~~~~~~~~~~~~~
+    |      |              |
+    |      |              (3) ...to here
+    |  148 |         char *arg = strchr(line, ' ');
+    |  149 |         if (arg)
+    |      |            ~
+    |      |            |
+    |      |            (4) following ‘true’ branch (when ‘arg’ is non-NULL)...
+    |  150 |             *arg++ = '\0';
+    |      |              ~~~~~
+    |      |                 |
+    |      |                 (5) ...to here
+    |......
+    |  159 |         else if (!strcmp(line, "load"))   cmd_load(arg);
+    |      |                                           ~~~~~~~~~~~~~
+    |      |                                           |
+    |      |                                           (6) calling ‘cmd_load’ from ‘main’
+    |
+    +--> ‘cmd_load’: events 7-9
+           |
+           |   79 | static int cmd_load(const char *path)
+           |      |            ^~~~~~~~
+           |      |            |
+           |      |            (7) entry to ‘cmd_load’
+           |......
+           |   98 |     long total;                              /* V11: CWE-457 неініціалізована змінна */
+           |      |          ~~~~~
+           |      |          |
+           |      |          (8) region created on stack here
+           |   99 |     for (unsigned int i = 0; i < loaded; i++)
+           |  100 |         total += r[i].score;
+           |      |         ~~~~~~~~~~~~~~~~~~~
+           |      |               |
+           |      |               (9) use of uninitialized value ‘total’ here
+           |
+vulnerable/vault.c:100:22: warning: dereference of possibly-NULL ‘r’ [CWE-690] [-Wanalyzer-possible-null-dereference]
+  100 |         total += r[i].score;
+      |                  ~~~~^~~~~~
+  ‘cmd_load’: events 1-8
+    |
+    |   82 |     if (!f) {
+    |      |        ^
+    |      |        |
+    |      |        (1) following ‘false’ branch (when ‘f’ is non-NULL)...
+    |......
+    |   87 |     if (fread(&n, sizeof n, 1, f) != 1)
+    |      |        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |        ||
+    |      |        |(2) ...to here
+    |      |        (3) following ‘false’ branch...
+    |......
+    |   90 |     unsigned int bytes = n * (unsigned int)sizeof(struct record);  /* V8: CWE-190 */
+    |      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                            |
+    |      |                            (4) ...to here
+    |   91 |     struct record *r = malloc(bytes);
+    |      |                        ~~~~~~~~~~~~~
+    |      |                        |
+    |      |                        (5) this call could return NULL
+    |......
+    |   99 |     for (unsigned int i = 0; i < loaded; i++)
+    |      |                              ~~~~~~~~~~
+    |      |                                |
+    |      |                                (6) following ‘true’ branch (when ‘i < loaded’)...
+    |  100 |         total += r[i].score;
+    |      |                  ~~~~~~~~~~
+    |      |                   |  |
+    |      |                   |  (8) ‘r + (long unsigned int)i * 12’ could be NULL: unchecked value from (5)
+    |      |                   (7) ...to here
+    |
+vulnerable/vault.c:101:5: warning: use of uninitialized value ‘total’ [CWE-457] [-Wanalyzer-use-of-uninitialized-value]
+  101 |     printf("loaded %u of %u records, total score=%ld\n", loaded, n, total);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  ‘cmd_load’: events 1-8
+    |
+    |   82 |     if (!f) {
+    |      |        ~  
+    |      |        |
+    |      |        (2) following ‘false’ branch (when ‘f’ is non-NULL)...
+    |......
+    |   87 |     if (fread(&n, sizeof n, 1, f) != 1)
+    |      |        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |        ||
+    |      |        |(3) ...to here
+    |      |        (4) following ‘false’ branch...
+    |......
+    |   90 |     unsigned int bytes = n * (unsigned int)sizeof(struct record);  /* V8: CWE-190 */
+    |      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                            |
+    |      |                            (5) ...to here
+    |......
+    |   98 |     long total;                              /* V11: CWE-457 неініціалізована змінна */
+    |      |          ^~~~~
+    |      |          |
+    |      |          (1) region created on stack here
+    |   99 |     for (unsigned int i = 0; i < loaded; i++)
+    |      |                              ~~~~~~~~~~
+    |      |                                |
+    |      |                                (6) following ‘false’ branch (when ‘i >= loaded’)...
+    |  100 |         total += r[i].score;
+    |  101 |     printf("loaded %u of %u records, total score=%ld\n", loaded, n, total);
+    |      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |     |
+    |      |     (7) ...to here
+    |      |     (8) use of uninitialized value ‘total’ here
+    |
+vulnerable/vault.c:101:5: warning: use of uninitialized value ‘total’ [CWE-457] [-Wanalyzer-use-of-uninitialized-value]
+  101 |     printf("loaded %u of %u records, total score=%ld\n", loaded, n, total);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  ‘main’: events 1-6
+    |
+    |  140 | int main(void)
+    |      |     ^~~~
+    |      |     |
+    |      |     (1) entry to ‘main’
+    |......
+    |  146 |     while (fgets(line, sizeof line, stdin)) {
+    |      |            ~~~~~
+    |      |            |
+    |      |            (2) following ‘true’ branch...
+    |  147 |         line[strcspn(line, "\n")] = '\0';
+    |      |              ~~~~~~~~~~~~~~~~~~~
+    |      |              |
+    |      |              (3) ...to here
+    |  148 |         char *arg = strchr(line, ' ');
+    |  149 |         if (arg)
+    |      |            ~
+    |      |            |
+    |      |            (4) following ‘true’ branch (when ‘arg’ is non-NULL)...
+    |  150 |             *arg++ = '\0';
+    |      |              ~~~~~
+    |      |                 |
+    |      |                 (5) ...to here
+    |......
+    |  159 |         else if (!strcmp(line, "load"))   cmd_load(arg);
+    |      |                                           ~~~~~~~~~~~~~
+    |      |                                           |
+    |      |                                           (6) calling ‘cmd_load’ from ‘main’
+    |
+    +--> ‘cmd_load’: events 7-9
+           |
+           |   79 | static int cmd_load(const char *path)
+           |      |            ^~~~~~~~
+           |      |            |
+           |      |            (7) entry to ‘cmd_load’
+           |......
+           |   98 |     long total;                              /* V11: CWE-457 неініціалізована змінна */
+           |      |          ~~~~~
+           |      |          |
+           |      |          (8) region created on stack here
+           |......
+           |  101 |     printf("loaded %u of %u records, total score=%ld\n", loaded, n, total);
+           |      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           |      |     |
+           |      |     (9) use of uninitialized value ‘total’ here
+           |
+vulnerable/vault.c:103:12: warning: leak of ‘r’ [CWE-401] [-Wanalyzer-malloc-leak]
+  103 |     return 0;                                /* V12: CWE-401 витік пам'яті r */
+      |            ^
+  ‘cmd_load’: events 1-8
+    |
+    |   82 |     if (!f) {
+    |      |        ^
+    |      |        |
+    |      |        (1) following ‘false’ branch (when ‘f’ is non-NULL)...
+    |......
+    |   87 |     if (fread(&n, sizeof n, 1, f) != 1)
+    |      |        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |        ||
+    |      |        |(2) ...to here
+    |      |        (3) following ‘false’ branch...
+    |......
+    |   90 |     unsigned int bytes = n * (unsigned int)sizeof(struct record);  /* V8: CWE-190 */
+    |      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                            |
+    |      |                            (4) ...to here
+    |   91 |     struct record *r = malloc(bytes);
+    |      |                        ~~~~~~~~~~~~~
+    |      |                        |
+    |      |                        (5) allocated here
+    |......
+    |   99 |     for (unsigned int i = 0; i < loaded; i++)
+    |      |                              ~~~~~~~~~~
+    |      |                                |
+    |      |                                (6) following ‘false’ branch (when ‘i >= loaded’)...
+    |  100 |         total += r[i].score;
+    |  101 |     printf("loaded %u of %u records, total score=%ld\n", loaded, n, total);
+    |      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |     |
+    |      |     (7) ...to here
+    |  102 |     fclose(f);
+    |  103 |     return 0;                                /* V12: CWE-401 витік пам'яті r */
+    |      |            ~
+    |      |            |
+    |      |            (8) ‘r’ leaks here; was allocated at (5)
+    |
+vulnerable/vault.c:103:12: warning: leak of ‘r’ [CWE-401] [-Wanalyzer-malloc-leak]
+  103 |     return 0;                                /* V12: CWE-401 витік пам'яті r */
+      |            ^
+  ‘cmd_load’: events 1-9
+    |
+    |   82 |     if (!f) {
+    |      |        ^
+    |      |        |
+    |      |        (1) following ‘false’ branch (when ‘f’ is non-NULL)...
+    |......
+    |   87 |     if (fread(&n, sizeof n, 1, f) != 1)
+    |      |        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |        ||
+    |      |        |(2) ...to here
+    |      |        (3) following ‘false’ branch...
+    |......
+    |   90 |     unsigned int bytes = n * (unsigned int)sizeof(struct record);  /* V8: CWE-190 */
+    |      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                            |
+    |      |                            (4) ...to here
+    |   91 |     struct record *r = malloc(bytes);
+    |      |                        ~~~~~~~~~~~~~
+    |      |                        |
+    |      |                        (5) allocated here
+    |......
+    |   99 |     for (unsigned int i = 0; i < loaded; i++)
+    |      |                              ~~~~~~~~~~
+    |      |                                |
+    |      |                                (6) following ‘true’ branch (when ‘i < loaded’)...
+    |  100 |         total += r[i].score;
+    |      |                  ~~~~~~~~~~
+    |      |                   |  |
+    |      |                   |  (8) assuming ‘r’ is non-NULL
+    |      |                   (7) ...to here
+    |......
+    |  103 |     return 0;                                /* V12: CWE-401 витік пам'яті r */
+    |      |            ~
+    |      |            |
+    |      |            (9) ‘r’ leaks here; was allocated at (5)
+    |
+vulnerable/vault.c: In function ‘cmd_login’:
+vulnerable/vault.c:124:8: warning: use of uninitialized value ‘ok’ [CWE-457] [-Wanalyzer-use-of-uninitialized-value]
+  124 |     if (ok) {
+      |        ^
+  ‘cmd_login’: events 1-4
+    |
+    |  121 |     int ok;                                  /* V15: CWE-457 -> обхід автентифікації */
+    |      |         ^~
+    |      |         |
+    |      |         (1) region created on stack here
+    |  122 |     if (strcmp(pass, ADMIN_PASSWORD) == 0)
+    |      |        ~ 
+    |      |        |
+    |      |        (2) following ‘false’ branch (when the strings are non-equal)...
+    |  123 |         ok = 1;
+    |  124 |     if (ok) {
+    |      |        ~ 
+    |      |        |
+    |      |        (3) ...to here
+    |      |        (4) use of uninitialized value ‘ok’ here
+    |
+vulnerable/vault.c:124:8: warning: use of uninitialized value ‘ok’ [CWE-457] [-Wanalyzer-use-of-uninitialized-value]
+  124 |     if (ok) {
+      |        ^
+  ‘main’: events 1-6
+    |
+    |  140 | int main(void)
+    |      |     ^~~~
+    |      |     |
+    |      |     (1) entry to ‘main’
+    |......
+    |  146 |     while (fgets(line, sizeof line, stdin)) {
+    |      |            ~~~~~
+    |      |            |
+    |      |            (2) following ‘true’ branch...
+    |  147 |         line[strcspn(line, "\n")] = '\0';
+    |      |              ~~~~~~~~~~~~~~~~~~~
+    |      |              |
+    |      |              (3) ...to here
+    |  148 |         char *arg = strchr(line, ' ');
+    |  149 |         if (arg)
+    |      |            ~
+    |      |            |
+    |      |            (4) following ‘true’ branch (when ‘arg’ is non-NULL)...
+    |  150 |             *arg++ = '\0';
+    |      |              ~~~~~
+    |      |                 |
+    |      |                 (5) ...to here
+    |......
+    |  162 |         else if (!strcmp(line, "login"))  cmd_login(&s, arg);
+    |      |                                           ~~~~~~~~~~~~~~~~~~
+    |      |                                           |
+    |      |                                           (6) calling ‘cmd_login’ from ‘main’
+    |
+    +--> ‘cmd_login’: events 7-11
+           |
+           |  119 | static void cmd_login(session_t *s, const char *pass)
+           |      |             ^~~~~~~~~
+           |      |             |
+           |      |             (7) entry to ‘cmd_login’
+           |  120 | {
+           |  121 |     int ok;                                  /* V15: CWE-457 -> обхід автентифікації */
+           |      |         ~~   
+           |      |         |
+           |      |         (8) region created on stack here
+           |  122 |     if (strcmp(pass, ADMIN_PASSWORD) == 0)
+           |      |        ~     
+           |      |        |
+           |      |        (9) following ‘false’ branch (when the strings are non-equal)...
+           |  123 |         ok = 1;
+           |  124 |     if (ok) {
+           |      |        ~     
+           |      |        |
+           |      |        (10) ...to here
+           |      |        (11) use of uninitialized value ‘ok’ here
+           |

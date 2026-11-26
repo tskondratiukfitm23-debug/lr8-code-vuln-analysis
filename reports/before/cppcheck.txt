@@ -1,0 +1,4 @@
+vulnerable/vault.c:88: error: [resourceLeak] CWE-775: Resource leak: f
+vulnerable/vault.c:101: warning: [uninitvar] CWE-457: Uninitialized variable: total
+vulnerable/vault.c:124: warning: [uninitvar] CWE-457: Uninitialized variable: ok
+vulnerable/vault.c:100: error: [legacyUninitvar] CWE-457: Uninitialized variable: total
