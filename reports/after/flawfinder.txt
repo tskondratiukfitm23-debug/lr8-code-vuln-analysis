@@ -67,7 +67,7 @@ fixed/vault.c:172:33:  [1] (buffer) strlen:
 ANALYSIS SUMMARY:
 
 Hits = 11
-Lines analyzed = 241 in approximately 0.00 seconds (54770 lines/second)
+Lines analyzed = 241 in approximately 0.00 seconds (70510 lines/second)
 Physical Source Lines of Code (SLOC) = 211
 Hits@level = [0]  13 [1]   2 [2]   7 [3]   1 [4]   1 [5]   0
 Hits@level+ = [0+]  24 [1+]  11 [2+]   9 [3+]   2 [4+]   1 [5+]   0

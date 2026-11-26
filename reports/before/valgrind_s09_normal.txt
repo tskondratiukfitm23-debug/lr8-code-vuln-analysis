@@ -1,151 +1,151 @@
-==2894== Memcheck, a memory error detector
-==2894== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
-==2894== Using Valgrind-3.19.0 and LibVEX; rerun with -h for copyright info
-==2894== Command: build/vault_vulnerable.dbg
-==2894== 
+==3384== Memcheck, a memory error detector
+==3384== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==3384== Using Valgrind-3.19.0 and LibVEX; rerun with -h for copyright info
+==3384== Command: build/vault_vulnerable.dbg
+==3384== 
 user set: bob
-==2894== Invalid write of size 1
-==2894==    at 0x48478F6: strcpy (vg_replace_strmem.c:553)
-==2894==    by 0x109360: cmd_note (vault.c:60)
-==2894==    by 0x109808: main (vault.c:156)
-==2894==  Address 0x4a4708a is 0 bytes after a block of size 10 alloc'd
-==2894==    at 0x48417B4: malloc (vg_replace_malloc.c:381)
-==2894==    by 0x109349: cmd_note (vault.c:59)
-==2894==    by 0x109808: main (vault.c:156)
-==2894== 
+==3384== Invalid write of size 1
+==3384==    at 0x48478F6: strcpy (vg_replace_strmem.c:553)
+==3384==    by 0x109360: cmd_note (vault.c:60)
+==3384==    by 0x109808: main (vault.c:156)
+==3384==  Address 0x4a4708a is 0 bytes after a block of size 10 alloc'd
+==3384==    at 0x48417B4: malloc (vg_replace_malloc.c:381)
+==3384==    by 0x109349: cmd_note (vault.c:59)
+==3384==    by 0x109808: main (vault.c:156)
+==3384== 
 note #0 saved
 note #1 saved
-==2894== Invalid read of size 1
-==2894==    at 0x4847794: strlen (vg_replace_strmem.c:494)
-==2894==    by 0x48BF257: __vfprintf_internal (vfprintf-process-arg.c:397)
-==2894==    by 0x48BF8EC: buffered_vfprintf (vfprintf-internal.c:1748)
-==2894==    by 0x48B365A: printf (printf.c:33)
-==2894==    by 0x1093E7: cmd_list (vault.c:68)
-==2894==    by 0x109836: main (vault.c:157)
-==2894==  Address 0x4a4708a is 0 bytes after a block of size 10 alloc'd
-==2894==    at 0x48417B4: malloc (vg_replace_malloc.c:381)
-==2894==    by 0x109349: cmd_note (vault.c:59)
-==2894==    by 0x109808: main (vault.c:156)
-==2894== 
+==3384== Invalid read of size 1
+==3384==    at 0x4847794: strlen (vg_replace_strmem.c:494)
+==3384==    by 0x48BF257: __vfprintf_internal (vfprintf-process-arg.c:397)
+==3384==    by 0x48BF8EC: buffered_vfprintf (vfprintf-internal.c:1748)
+==3384==    by 0x48B365A: printf (printf.c:33)
+==3384==    by 0x1093E7: cmd_list (vault.c:68)
+==3384==    by 0x109836: main (vault.c:157)
+==3384==  Address 0x4a4708a is 0 bytes after a block of size 10 alloc'd
+==3384==    at 0x48417B4: malloc (vg_replace_malloc.c:381)
+==3384==    by 0x109349: cmd_note (vault.c:59)
+==3384==    by 0x109808: main (vault.c:156)
+==3384== 
 [0] first note
 [1] second
 note #1 deleted
 [0] first note
-==2894== Invalid read of size 1
-==2894==    at 0x4847782: strlen (vg_replace_strmem.c:494)
-==2894==    by 0x48BF257: __vfprintf_internal (vfprintf-process-arg.c:397)
-==2894==    by 0x48BF8EC: buffered_vfprintf (vfprintf-internal.c:1748)
-==2894==    by 0x48B365A: printf (printf.c:33)
-==2894==    by 0x1093E7: cmd_list (vault.c:68)
-==2894==    by 0x109836: main (vault.c:157)
-==2894==  Address 0x4a470d0 is 0 bytes inside a block of size 6 free'd
-==2894==    at 0x484417B: free (vg_replace_malloc.c:872)
-==2894==    by 0x109437: cmd_del (vault.c:75)
-==2894==    by 0x109874: main (vault.c:158)
-==2894==  Block was alloc'd at
-==2894==    at 0x48417B4: malloc (vg_replace_malloc.c:381)
-==2894==    by 0x109349: cmd_note (vault.c:59)
-==2894==    by 0x109808: main (vault.c:156)
-==2894== 
-==2894== Invalid read of size 1
-==2894==    at 0x48E4270: _IO_default_xsputn (genops.c:394)
-==2894==    by 0x48E4270: _IO_default_xsputn (genops.c:370)
-==2894==    by 0x48BF0FE: outstring_func (vfprintf-internal.c:239)
-==2894==    by 0x48BF0FE: __vfprintf_internal (vfprintf-process-arg.c:421)
-==2894==    by 0x48BF8EC: buffered_vfprintf (vfprintf-internal.c:1748)
-==2894==    by 0x48B365A: printf (printf.c:33)
-==2894==    by 0x1093E7: cmd_list (vault.c:68)
-==2894==    by 0x109836: main (vault.c:157)
-==2894==  Address 0x4a470d0 is 0 bytes inside a block of size 6 free'd
-==2894==    at 0x484417B: free (vg_replace_malloc.c:872)
-==2894==    by 0x109437: cmd_del (vault.c:75)
-==2894==    by 0x109874: main (vault.c:158)
-==2894==  Block was alloc'd at
-==2894==    at 0x48417B4: malloc (vg_replace_malloc.c:381)
-==2894==    by 0x109349: cmd_note (vault.c:59)
-==2894==    by 0x109808: main (vault.c:156)
-==2894== 
-==2894== Invalid read of size 1
-==2894==    at 0x48E427F: _IO_default_xsputn (genops.c:393)
-==2894==    by 0x48E427F: _IO_default_xsputn (genops.c:370)
-==2894==    by 0x48BF0FE: outstring_func (vfprintf-internal.c:239)
-==2894==    by 0x48BF0FE: __vfprintf_internal (vfprintf-process-arg.c:421)
-==2894==    by 0x48BF8EC: buffered_vfprintf (vfprintf-internal.c:1748)
-==2894==    by 0x48B365A: printf (printf.c:33)
-==2894==    by 0x1093E7: cmd_list (vault.c:68)
-==2894==    by 0x109836: main (vault.c:157)
-==2894==  Address 0x4a470d2 is 2 bytes inside a block of size 6 free'd
-==2894==    at 0x484417B: free (vg_replace_malloc.c:872)
-==2894==    by 0x109437: cmd_del (vault.c:75)
-==2894==    by 0x109874: main (vault.c:158)
-==2894==  Block was alloc'd at
-==2894==    at 0x48417B4: malloc (vg_replace_malloc.c:381)
-==2894==    by 0x109349: cmd_note (vault.c:59)
-==2894==    by 0x109808: main (vault.c:156)
-==2894== 
+==3384== Invalid read of size 1
+==3384==    at 0x4847782: strlen (vg_replace_strmem.c:494)
+==3384==    by 0x48BF257: __vfprintf_internal (vfprintf-process-arg.c:397)
+==3384==    by 0x48BF8EC: buffered_vfprintf (vfprintf-internal.c:1748)
+==3384==    by 0x48B365A: printf (printf.c:33)
+==3384==    by 0x1093E7: cmd_list (vault.c:68)
+==3384==    by 0x109836: main (vault.c:157)
+==3384==  Address 0x4a470d0 is 0 bytes inside a block of size 6 free'd
+==3384==    at 0x484417B: free (vg_replace_malloc.c:872)
+==3384==    by 0x109437: cmd_del (vault.c:75)
+==3384==    by 0x109874: main (vault.c:158)
+==3384==  Block was alloc'd at
+==3384==    at 0x48417B4: malloc (vg_replace_malloc.c:381)
+==3384==    by 0x109349: cmd_note (vault.c:59)
+==3384==    by 0x109808: main (vault.c:156)
+==3384== 
+==3384== Invalid read of size 1
+==3384==    at 0x48E4270: _IO_default_xsputn (genops.c:394)
+==3384==    by 0x48E4270: _IO_default_xsputn (genops.c:370)
+==3384==    by 0x48BF0FE: outstring_func (vfprintf-internal.c:239)
+==3384==    by 0x48BF0FE: __vfprintf_internal (vfprintf-process-arg.c:421)
+==3384==    by 0x48BF8EC: buffered_vfprintf (vfprintf-internal.c:1748)
+==3384==    by 0x48B365A: printf (printf.c:33)
+==3384==    by 0x1093E7: cmd_list (vault.c:68)
+==3384==    by 0x109836: main (vault.c:157)
+==3384==  Address 0x4a470d0 is 0 bytes inside a block of size 6 free'd
+==3384==    at 0x484417B: free (vg_replace_malloc.c:872)
+==3384==    by 0x109437: cmd_del (vault.c:75)
+==3384==    by 0x109874: main (vault.c:158)
+==3384==  Block was alloc'd at
+==3384==    at 0x48417B4: malloc (vg_replace_malloc.c:381)
+==3384==    by 0x109349: cmd_note (vault.c:59)
+==3384==    by 0x109808: main (vault.c:156)
+==3384== 
+==3384== Invalid read of size 1
+==3384==    at 0x48E427F: _IO_default_xsputn (genops.c:393)
+==3384==    by 0x48E427F: _IO_default_xsputn (genops.c:370)
+==3384==    by 0x48BF0FE: outstring_func (vfprintf-internal.c:239)
+==3384==    by 0x48BF0FE: __vfprintf_internal (vfprintf-process-arg.c:421)
+==3384==    by 0x48BF8EC: buffered_vfprintf (vfprintf-internal.c:1748)
+==3384==    by 0x48B365A: printf (printf.c:33)
+==3384==    by 0x1093E7: cmd_list (vault.c:68)
+==3384==    by 0x109836: main (vault.c:157)
+==3384==  Address 0x4a470d2 is 2 bytes inside a block of size 6 free'd
+==3384==    at 0x484417B: free (vg_replace_malloc.c:872)
+==3384==    by 0x109437: cmd_del (vault.c:75)
+==3384==    by 0x109874: main (vault.c:158)
+==3384==  Block was alloc'd at
+==3384==    at 0x48417B4: malloc (vg_replace_malloc.c:381)
+==3384==    by 0x109349: cmd_note (vault.c:59)
+==3384==    by 0x109808: main (vault.c:156)
+==3384== 
 [1] second
-==2894== Conditional jump or move depends on uninitialised value(s)
-==2894==    at 0x48BE027: __vfprintf_internal (vfprintf-process-arg.c:58)
-==2894==    by 0x48BF8EC: buffered_vfprintf (vfprintf-internal.c:1748)
-==2894==    by 0x48B365A: printf (printf.c:33)
-==2894==    by 0x109598: cmd_load (vault.c:101)
-==2894==    by 0x1098A2: main (vault.c:159)
-==2894==  Uninitialised value was created by a stack allocation
-==2894==    at 0x109456: cmd_load (vault.c:80)
-==2894== 
-==2894== Use of uninitialised value of size 8
-==2894==    at 0x48B2AAB: _itoa_word (_itoa.c:177)
-==2894==    by 0x48BDE58: __vfprintf_internal (vfprintf-process-arg.c:164)
-==2894==    by 0x48BF8EC: buffered_vfprintf (vfprintf-internal.c:1748)
-==2894==    by 0x48B365A: printf (printf.c:33)
-==2894==    by 0x109598: cmd_load (vault.c:101)
-==2894==    by 0x1098A2: main (vault.c:159)
-==2894==  Uninitialised value was created by a stack allocation
-==2894==    at 0x109456: cmd_load (vault.c:80)
-==2894== 
-==2894== Conditional jump or move depends on uninitialised value(s)
-==2894==    at 0x48B2ABC: _itoa_word (_itoa.c:177)
-==2894==    by 0x48BDE58: __vfprintf_internal (vfprintf-process-arg.c:164)
-==2894==    by 0x48BF8EC: buffered_vfprintf (vfprintf-internal.c:1748)
-==2894==    by 0x48B365A: printf (printf.c:33)
-==2894==    by 0x109598: cmd_load (vault.c:101)
-==2894==    by 0x1098A2: main (vault.c:159)
-==2894==  Uninitialised value was created by a stack allocation
-==2894==    at 0x109456: cmd_load (vault.c:80)
-==2894== 
-==2894== Conditional jump or move depends on uninitialised value(s)
-==2894==    at 0x48BE6F6: __vfprintf_internal (vfprintf-process-arg.c:174)
-==2894==    by 0x48BF8EC: buffered_vfprintf (vfprintf-internal.c:1748)
-==2894==    by 0x48B365A: printf (printf.c:33)
-==2894==    by 0x109598: cmd_load (vault.c:101)
-==2894==    by 0x1098A2: main (vault.c:159)
-==2894==  Uninitialised value was created by a stack allocation
-==2894==    at 0x109456: cmd_load (vault.c:80)
-==2894== 
-loaded 3 of 3 records, total score=137422174028
+==3384== Conditional jump or move depends on uninitialised value(s)
+==3384==    at 0x48BE027: __vfprintf_internal (vfprintf-process-arg.c:58)
+==3384==    by 0x48BF8EC: buffered_vfprintf (vfprintf-internal.c:1748)
+==3384==    by 0x48B365A: printf (printf.c:33)
+==3384==    by 0x109598: cmd_load (vault.c:101)
+==3384==    by 0x1098A2: main (vault.c:159)
+==3384==  Uninitialised value was created by a stack allocation
+==3384==    at 0x109456: cmd_load (vault.c:80)
+==3384== 
+==3384== Use of uninitialised value of size 8
+==3384==    at 0x48B2AAB: _itoa_word (_itoa.c:177)
+==3384==    by 0x48BDE58: __vfprintf_internal (vfprintf-process-arg.c:164)
+==3384==    by 0x48BF8EC: buffered_vfprintf (vfprintf-internal.c:1748)
+==3384==    by 0x48B365A: printf (printf.c:33)
+==3384==    by 0x109598: cmd_load (vault.c:101)
+==3384==    by 0x1098A2: main (vault.c:159)
+==3384==  Uninitialised value was created by a stack allocation
+==3384==    at 0x109456: cmd_load (vault.c:80)
+==3384== 
+==3384== Conditional jump or move depends on uninitialised value(s)
+==3384==    at 0x48B2ABC: _itoa_word (_itoa.c:177)
+==3384==    by 0x48BDE58: __vfprintf_internal (vfprintf-process-arg.c:164)
+==3384==    by 0x48BF8EC: buffered_vfprintf (vfprintf-internal.c:1748)
+==3384==    by 0x48B365A: printf (printf.c:33)
+==3384==    by 0x109598: cmd_load (vault.c:101)
+==3384==    by 0x1098A2: main (vault.c:159)
+==3384==  Uninitialised value was created by a stack allocation
+==3384==    at 0x109456: cmd_load (vault.c:80)
+==3384== 
+==3384== Conditional jump or move depends on uninitialised value(s)
+==3384==    at 0x48BE6F6: __vfprintf_internal (vfprintf-process-arg.c:174)
+==3384==    by 0x48BF8EC: buffered_vfprintf (vfprintf-internal.c:1748)
+==3384==    by 0x48B365A: printf (printf.c:33)
+==3384==    by 0x109598: cmd_load (vault.c:101)
+==3384==    by 0x1098A2: main (vault.c:159)
+==3384==  Uninitialised value was created by a stack allocation
+==3384==    at 0x109456: cmd_load (vault.c:80)
+==3384== 
+loaded 3 of 3 records, total score=137422173564
 load: No such file or directory
-==2894== 
-==2894== HEAP SUMMARY:
-==2894==     in use at exit: 46 bytes in 2 blocks
-==2894==   total heap usage: 7 allocs, 5 frees, 9,188 bytes allocated
-==2894== 
-==2894== 10 bytes in 1 blocks are definitely lost in loss record 1 of 2
-==2894==    at 0x48417B4: malloc (vg_replace_malloc.c:381)
-==2894==    by 0x109349: cmd_note (vault.c:59)
-==2894==    by 0x109808: main (vault.c:156)
-==2894== 
-==2894== 36 bytes in 1 blocks are definitely lost in loss record 2 of 2
-==2894==    at 0x48417B4: malloc (vg_replace_malloc.c:381)
-==2894==    by 0x1094E2: cmd_load (vault.c:91)
-==2894==    by 0x1098A2: main (vault.c:159)
-==2894== 
-==2894== LEAK SUMMARY:
-==2894==    definitely lost: 46 bytes in 2 blocks
-==2894==    indirectly lost: 0 bytes in 0 blocks
-==2894==      possibly lost: 0 bytes in 0 blocks
-==2894==    still reachable: 0 bytes in 0 blocks
-==2894==         suppressed: 0 bytes in 0 blocks
-==2894== 
-==2894== For lists of detected and suppressed errors, rerun with: -s
-==2894== ERROR SUMMARY: 46 errors from 11 contexts (suppressed: 0 from 0)
+==3384== 
+==3384== HEAP SUMMARY:
+==3384==     in use at exit: 46 bytes in 2 blocks
+==3384==   total heap usage: 7 allocs, 5 frees, 9,188 bytes allocated
+==3384== 
+==3384== 10 bytes in 1 blocks are definitely lost in loss record 1 of 2
+==3384==    at 0x48417B4: malloc (vg_replace_malloc.c:381)
+==3384==    by 0x109349: cmd_note (vault.c:59)
+==3384==    by 0x109808: main (vault.c:156)
+==3384== 
+==3384== 36 bytes in 1 blocks are definitely lost in loss record 2 of 2
+==3384==    at 0x48417B4: malloc (vg_replace_malloc.c:381)
+==3384==    by 0x1094E2: cmd_load (vault.c:91)
+==3384==    by 0x1098A2: main (vault.c:159)
+==3384== 
+==3384== LEAK SUMMARY:
+==3384==    definitely lost: 46 bytes in 2 blocks
+==3384==    indirectly lost: 0 bytes in 0 blocks
+==3384==      possibly lost: 0 bytes in 0 blocks
+==3384==    still reachable: 0 bytes in 0 blocks
+==3384==         suppressed: 0 bytes in 0 blocks
+==3384== 
+==3384== For lists of detected and suppressed errors, rerun with: -s
+==3384== ERROR SUMMARY: 46 errors from 11 contexts (suppressed: 0 from 0)
 [exit code: 99]

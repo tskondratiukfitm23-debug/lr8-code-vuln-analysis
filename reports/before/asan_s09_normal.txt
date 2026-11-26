@@ -1,20 +1,20 @@
 user set: bob
 =================================================================
-==2896==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x60200000001a at pc 0x57ccdf197927 bp 0x7ffd4115da10 sp 0x7ffd4115d1d8
+==3386==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x60200000001a at pc 0x6419f37cd927 bp 0x7ffd7e81d550 sp 0x7ffd7e81cd18
 WRITE of size 11 at 0x60200000001a thread T0
-    #0 0x57ccdf197926 in strcpy (/home/ubuntu/lr8/build/vault_vulnerable.asan+0x8f926) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
-    #1 0x57ccdf1e858f in cmd_note /home/ubuntu/lr8/vulnerable/vault.c:60:5
-    #2 0x57ccdf1e858f in main /home/ubuntu/lr8/vulnerable/vault.c:156:43
-    #3 0x7eeeb6606249 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
-    #4 0x7eeeb6606304 in __libc_start_main csu/../csu/libc-start.c:360:3
-    #5 0x57ccdf12a340 in _start (/home/ubuntu/lr8/build/vault_vulnerable.asan+0x22340) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
+    #0 0x6419f37cd926 in strcpy (/home/ubuntu/lr8/build/vault_vulnerable.asan+0x8f926) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
+    #1 0x6419f381e58f in cmd_note /home/ubuntu/lr8/vulnerable/vault.c:60:5
+    #2 0x6419f381e58f in main /home/ubuntu/lr8/vulnerable/vault.c:156:43
+    #3 0x785adef30249 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #4 0x785adef30304 in __libc_start_main csu/../csu/libc-start.c:360:3
+    #5 0x6419f3760340 in _start (/home/ubuntu/lr8/build/vault_vulnerable.asan+0x22340) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
 
 0x60200000001a is located 0 bytes to the right of 10-byte region [0x602000000010,0x60200000001a)
 allocated by thread T0 here:
-    #0 0x57ccdf1ad18e in __interceptor_malloc (/home/ubuntu/lr8/build/vault_vulnerable.asan+0xa518e) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
-    #1 0x57ccdf1e8578 in cmd_note /home/ubuntu/lr8/vulnerable/vault.c:59:15
-    #2 0x57ccdf1e8578 in main /home/ubuntu/lr8/vulnerable/vault.c:156:43
-    #3 0x7eeeb6606249 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #0 0x6419f37e318e in __interceptor_malloc (/home/ubuntu/lr8/build/vault_vulnerable.asan+0xa518e) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
+    #1 0x6419f381e578 in cmd_note /home/ubuntu/lr8/vulnerable/vault.c:59:15
+    #2 0x6419f381e578 in main /home/ubuntu/lr8/vulnerable/vault.c:156:43
+    #3 0x785adef30249 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
 
 SUMMARY: AddressSanitizer: heap-buffer-overflow (/home/ubuntu/lr8/build/vault_vulnerable.asan+0x8f926) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0) in strcpy
 Shadow bytes around the buggy address:
@@ -51,22 +51,22 @@ Shadow byte legend (one shadow byte represents 8 application bytes):
 note #0 saved
 note #1 saved
 =================================================================
-==2896==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x60200000001a at pc 0x57ccdf14bf9d bp 0x7ffd4115d8f0 sp 0x7ffd4115d078
+==3386==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x60200000001a at pc 0x6419f3781f9d bp 0x7ffd7e81d430 sp 0x7ffd7e81cbb8
 READ of size 11 at 0x60200000001a thread T0
-    #0 0x57ccdf14bf9c in printf_common(void*, char const*, __va_list_tag*) asan_interceptors.cpp.o
-    #1 0x57ccdf14d3a9 in printf (/home/ubuntu/lr8/build/vault_vulnerable.asan+0x453a9) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
-    #2 0x57ccdf1e8405 in cmd_list /home/ubuntu/lr8/vulnerable/vault.c:68:9
-    #3 0x57ccdf1e8405 in main /home/ubuntu/lr8/vulnerable/vault.c:157:43
-    #4 0x7eeeb6606249 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
-    #5 0x7eeeb6606304 in __libc_start_main csu/../csu/libc-start.c:360:3
-    #6 0x57ccdf12a340 in _start (/home/ubuntu/lr8/build/vault_vulnerable.asan+0x22340) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
+    #0 0x6419f3781f9c in printf_common(void*, char const*, __va_list_tag*) asan_interceptors.cpp.o
+    #1 0x6419f37833a9 in printf (/home/ubuntu/lr8/build/vault_vulnerable.asan+0x453a9) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
+    #2 0x6419f381e405 in cmd_list /home/ubuntu/lr8/vulnerable/vault.c:68:9
+    #3 0x6419f381e405 in main /home/ubuntu/lr8/vulnerable/vault.c:157:43
+    #4 0x785adef30249 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x785adef30304 in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x6419f3760340 in _start (/home/ubuntu/lr8/build/vault_vulnerable.asan+0x22340) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
 
 0x60200000001a is located 0 bytes to the right of 10-byte region [0x602000000010,0x60200000001a)
 allocated by thread T0 here:
-    #0 0x57ccdf1ad18e in __interceptor_malloc (/home/ubuntu/lr8/build/vault_vulnerable.asan+0xa518e) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
-    #1 0x57ccdf1e8578 in cmd_note /home/ubuntu/lr8/vulnerable/vault.c:59:15
-    #2 0x57ccdf1e8578 in main /home/ubuntu/lr8/vulnerable/vault.c:156:43
-    #3 0x7eeeb6606249 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #0 0x6419f37e318e in __interceptor_malloc (/home/ubuntu/lr8/build/vault_vulnerable.asan+0xa518e) (BuildId: 187f6c89acf2a988d5f2011e2c740d75f25d11a0)
+    #1 0x6419f381e578 in cmd_note /home/ubuntu/lr8/vulnerable/vault.c:59:15
+    #2 0x6419f381e578 in main /home/ubuntu/lr8/vulnerable/vault.c:156:43
+    #3 0x785adef30249 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
 
 SUMMARY: AddressSanitizer: heap-buffer-overflow asan_interceptors.cpp.o in printf_common(void*, char const*, __va_list_tag*)
 Shadow bytes around the buggy address:

@@ -8,4 +8,4 @@ fixed/vault.c:44:18: warning: Potential memory leak [unix.Malloc]
 2 warnings generated.
 scan-build: Analysis run complete.
 scan-build: 2 bugs found.
-scan-build: Run 'scan-view /tmp/tmp.lIDPcRBrKC/sb/2026-11-26-104348-2776-1' to examine bug reports.
+scan-build: Run 'scan-view /tmp/tmp.J83sxRw7z3/sb/2026-11-26-124452-3552-1' to examine bug reports.

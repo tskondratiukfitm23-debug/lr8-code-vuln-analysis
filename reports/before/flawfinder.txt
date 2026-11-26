@@ -88,7 +88,7 @@ vulnerable/vault.c:59:22:  [1] (buffer) strlen:
 ANALYSIS SUMMARY:
 
 Hits = 15
-Lines analyzed = 168 in approximately 0.00 seconds (54956 lines/second)
+Lines analyzed = 168 in approximately 0.00 seconds (36948 lines/second)
 Physical Source Lines of Code (SLOC) = 133
 Hits@level = [0]  10 [1]   1 [2]   8 [3]   1 [4]   5 [5]   0
 Hits@level+ = [0+]  25 [1+]  15 [2+]  14 [3+]   6 [4+]   5 [5+]   0

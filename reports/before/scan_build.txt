@@ -37,4 +37,4 @@ vulnerable/vault.c:124:9: warning: Branch condition evaluates to a garbage value
 9 warnings generated.
 scan-build: Analysis run complete.
 scan-build: 9 bugs found.
-scan-build: Run 'scan-view /tmp/tmp.ePeqfVjHAW/sb/2026-11-26-104347-2739-1' to examine bug reports.
+scan-build: Run 'scan-view /tmp/tmp.LBJuQaepoq/sb/2026-11-26-124443-3235-1' to examine bug reports.

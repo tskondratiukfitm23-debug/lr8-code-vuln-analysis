@@ -2,6 +2,7 @@
 # Динамічний аналіз: Valgrind Memcheck та AddressSanitizer + UndefinedBehaviorSanitizer.
 # Використання: scripts/run_dynamic.sh <vulnerable|fixed> <каталог_журналів>
 set -u
+ulimit -c 0   # без core-файлів після навмисних аварій
 V=${1:?variant}; OUT=${2:?outdir}; SRC="$V/vault.c"
 mkdir -p "$OUT" build
 gcc -std=c11 -D_GNU_SOURCE -O0 -g -fno-omit-frame-pointer "$SRC" -o "build/vault_$V.dbg"
